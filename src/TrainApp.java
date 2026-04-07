@@ -3,17 +3,32 @@ import java.util.List;
 
 public class TrainApp {
     public static void main(String[] args) {
-        // Step 2: Application prints welcome message
+        // Step 1: Application prints welcome message
         System.out.println("=== Train Consist Management App ===");
 
-        // Step 3: Train consist is initialized
-        // Using ArrayList to store bogies dynamically
+        // Step 2: Initialize an empty List using ArrayList for passenger bogies
         List<String> bogies = new ArrayList<>();
 
-        // Step 4: Initial bogie count is displayed
-        System.out.println("Initial Bogie Count: " + bogies.size());
+        // Step 3: Add bogies: Sleeper, AC Chair, First Class
+        bogies.add("Sleeper");
+        bogies.add("AC Chair");
+        bogies.add("First Class");
+        System.out.println("Passenger bogies added: " + bogies);
 
-        // Step 5: Program continues
-        System.out.println("Train consist initialized.");
+        // Step 4: Display initial state
+        System.out.println("Bogie count after addition: " + bogies.size());
+
+        // Step 5: Remove one bogie (e.g., AC Chair)
+        String bogieToRemove = "AC Chair";
+        bogies.remove(bogieToRemove);
+        System.out.println("Removed bogie: " + bogieToRemove);
+
+        // Step 6: Use contains() to check if Sleeper exists
+        boolean sleeperExists = bogies.contains("Sleeper");
+        System.out.println("Does Sleeper exist? " + sleeperExists);
+
+        // Step 7: Print final list state
+        System.out.println("Final Bogie List: " + bogies);
+        System.out.println("Final Bogie Count: " + bogies.size());
     }
 }
