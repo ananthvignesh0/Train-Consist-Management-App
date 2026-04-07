@@ -305,6 +305,54 @@ public class TrainApp {
         }
         System.out.println("Bogie ID " + missingKey + " exists? " + missingFound);
         System.out.println("Linear Search completed successfully.");
+
+        // --- UC19: Binary Search for Bogie ID (Optimized Searching) ---
+        // Ensure the array is sorted before applying Binary Search
+        Arrays.sort(bIds); // Precondition for binary search
+        String bSearchKey = "BG309";
+        int low = 0, high = bIds.length - 1;
+        int resultIndex = -1;
+
+        System.out.println("\n--- UC19: Binary Search ---");
+        System.out.println("Sorted IDs for searching: " + Arrays.toString(bIds));
+        System.out.println("Searching for Bogie ID: " + bSearchKey);
+
+        // Implement Binary Search algorithm (Divide-and-Conquer)
+        while (low <= high) {
+            int mid = low + (high - low) / 2; // Midpoint calculation
+            
+            // Lexicographical comparison using compareTo()
+            int comparison = bSearchKey.compareTo(bIds[mid]);
+            
+            if (comparison == 0) {
+                resultIndex = mid; // Match found
+                break;
+            } else if (comparison > 0) {
+                low = mid + 1; // Narrow search to the right half
+            } else {
+                high = mid - 1; // Narrow search to the left half
+            }
+        }
+
+        if (resultIndex != -1) {
+            System.out.println("Bogie ID " + bSearchKey + " found at index: " + resultIndex);
+        } else {
+            System.out.println("Bogie ID " + bSearchKey + " not found in the consist.");
+        }
+
+        // Test case for a bogie ID that doesn't exist
+        String bMissingKey = "BG999";
+        int bLow = 0, bHigh = bIds.length - 1;
+        boolean bFound = false;
+        while (bLow <= bHigh) {
+            int mid = bLow + (bHigh - bLow) / 2;
+            int res = bMissingKey.compareTo(bIds[mid]);
+            if (res == 0) { bFound = true; break; }
+            else if (res > 0) bLow = mid + 1;
+            else bHigh = mid - 1;
+        }
+        System.out.println("Bogie ID " + bMissingKey + " found using Binary Search? " + bFound);
+        System.out.println("Binary Search completed successfully.");
     }
 
     // Static helper method for UC15
