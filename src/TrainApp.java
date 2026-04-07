@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -6,6 +7,25 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+// Custom Bogie class for UC7
+class Bogie {
+    private String name;
+    private int capacity;
+
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    public String getName() { return name; }
+    public int getCapacity() { return capacity; }
+
+    @Override
+    public String toString() {
+        return "Bogie{name='" + name + "', capacity=" + capacity + "}";
+    }
+}
 
 public class TrainApp {
     public static void main(String[] args) {
@@ -62,18 +82,27 @@ public class TrainApp {
         System.out.println("Final Train Formation (LinkedHashSet): " + formation);
 
         // --- UC6: HashMap Operations (Mapping Bogie to Capacity) ---
-        // Create a HashMap<String, Integer> to store bogie names as keys and capacities as values
         Map<String, Integer> bogieCapacities = new HashMap<>();
-
-        // Use the put() method to map each bogie to its capacity
         bogieCapacities.put("Sleeper", 72);
         bogieCapacities.put("AC Chair", 56);
         bogieCapacities.put("First Class", 24);
+        System.out.println("Bogie Capacity Details (HashMap): " + bogieCapacities);
 
-        // Iterate over the map using entrySet() to display capacities
-        System.out.println("Bogie Capacity Details (HashMap):");
-        for (Map.Entry<String, Integer> entry : bogieCapacities.entrySet()) {
-            System.out.println("Bogie Type: " + entry.getKey() + ", Seating Capacity: " + entry.getValue());
+        // --- UC7: Sorting Bogies by Capacity (Comparator) ---
+        // Create a List<Bogie> to store passenger bogie objects
+        List<Bogie> bogieList = new ArrayList<>();
+        bogieList.add(new Bogie("Sleeper", 72));
+        bogieList.add(new Bogie("AC Chair", 56));
+        bogieList.add(new Bogie("First Class", 24));
+
+        // Use Comparator.comparingInt() to define sorting based on capacity
+        // Sorting in ascending order of capacity
+        bogieList.sort(Comparator.comparingInt(Bogie::getCapacity));
+
+        // Display the sorted bogies
+        System.out.println("Sorted Bogies by Capacity (Ascending):");
+        for (Bogie b : bogieList) {
+            System.out.println(b);
         }
     }
 }
