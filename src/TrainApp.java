@@ -99,13 +99,25 @@ public class TrainApp {
         System.out.println("Sorted Bogies by Capacity: " + bogieList);
 
         // --- UC8: Filter Passenger Bogies Using Streams ---
-        // Create a stream from the list and apply filter(b -> b.getCapacity() > 60)
         List<Bogie> highCapacityBogies = bogieList.stream()
                 .filter(b -> b.getCapacity() > 60)
                 .collect(Collectors.toList());
 
-        // Display the filtered bogies
         System.out.println("Filtered High-Capacity Bogies (Capacity > 60):");
         highCapacityBogies.forEach(System.out::println);
+
+        // --- UC9: Group Bogies by Type (Collectors.groupingBy) ---
+        // Adding another bogie of the same type to demonstrate grouping
+        bogieList.add(new Bogie("Sleeper", 72)); 
+
+        // Use Collectors.groupingBy() to group bogies into a Map by their name
+        Map<String, List<Bogie>> groupedBogies = bogieList.stream()
+                .collect(Collectors.groupingBy(Bogie::getName));
+
+        // Display the grouped bogie structure
+        System.out.println("Grouped Bogies (by Type):");
+        groupedBogies.forEach((type, list) -> {
+            System.out.println("Type: " + type + " -> " + list);
+        });
     }
 }
