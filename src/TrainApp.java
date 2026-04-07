@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -255,6 +256,19 @@ public class TrainApp {
         System.out.print("Sorted Capacities (Bubble Sort): ");
         for (int c : capacities) System.out.print(c + " ");
         System.out.println("\nBubble Sort completed successfully.");
+
+        // --- UC17: Sort Bogie Names Using Arrays.sort() ---
+        // Create an array of bogie type names for alphabetical sorting
+        String[] bogieNames = {"Sleeper", "AC Chair", "First Class", "General", "Luxury"};
+        System.out.println("\n--- UC17: Built-in Sorting (Arrays.sort) ---");
+        System.out.println("Original Bogie Names: " + Arrays.toString(bogieNames));
+
+        // Use Arrays.sort() to sort the array alphabetically (natural ordering)
+        Arrays.sort(bogieNames);
+
+        // Display the sorted result using Arrays.toString()
+        System.out.println("Sorted Bogie Names (Alphabetical): " + Arrays.toString(bogieNames));
+        System.out.println("Arrays.sort completed successfully.");
     }
 
     // Static helper method for UC15
