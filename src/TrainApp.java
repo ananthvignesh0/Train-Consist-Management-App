@@ -9,22 +9,12 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-// Custom Exception for UC14
-class InvalidCapacityException extends Exception {
-    public InvalidCapacityException(String message) {
-        super(message);
-    }
-}
-
 // Custom Bogie class
 class Bogie {
     private String name;
     private int capacity;
 
-    public Bogie(String name, int capacity) throws InvalidCapacityException {
-        if (capacity <= 0) {
-            throw new InvalidCapacityException("Capacity must be greater than zero");
-        }
+    public Bogie(String name, int capacity) {
         this.name = name;
         this.capacity = capacity;
     }
@@ -56,14 +46,6 @@ class GoodsBogie {
 
 public class TrainApp {
     public static void main(String[] args) {
-        try {
-            runApp();
-        } catch (InvalidCapacityException e) {
-            System.out.println("Critical Error during App Initialization: " + e.getMessage());
-        }
-    }
-
-    public static void runApp() throws InvalidCapacityException {
         // Step 1: Application prints welcome message
         System.out.println("=== Train Consist Management App ===");
 
@@ -168,30 +150,38 @@ public class TrainApp {
         System.out.println("Cargo Code PET-AB Valid: " + cargoCodePattern.matcher(testCode).matches());
 
         // --- UC12: Safety Compliance Check for Goods Bogies (allMatch) ---
+        // Create a list of goods bogies
         List<GoodsBogie> goodsBogies = new ArrayList<>();
         goodsBogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
         goodsBogies.add(new GoodsBogie("Open", "Coal"));
         goodsBogies.add(new GoodsBogie("Box", "Grain"));
 
+        // Use allMatch() to validate all bogies against safety rules
+        // Constraint: If Cylindrical bogie exists, its cargo must be petroleum
         boolean isSafe = goodsBogies.stream()
                 .allMatch(b -> !b.type.equals("Cylindrical") || b.cargo.equals("Petroleum"));
 
+        // Display results
         System.out.println("Goods Bogie Safety Compliance Check:");
         goodsBogies.forEach(System.out::println);
         System.out.println("Is the Train Safety Compliant? " + isSafe);
 
+        // Intentionally add an unsafe bogie to test
         goodsBogies.add(new GoodsBogie("Cylindrical", "Coal"));
         boolean isNowSafe = goodsBogies.stream()
                 .allMatch(b -> !b.type.equals("Cylindrical") || b.cargo.equals("Petroleum"));
+        // After adding an unsafe bogie (Cylindrical with Coal):
         System.out.println("Is the Train Safety Compliant? " + isNowSafe);
 
         // --- UC13: Performance Comparison (Loops vs Streams) ---
+        // Create a larger collection of bogies for testing
         List<Bogie> largeBogieList = new ArrayList<>(bogieList);
         for (int i = 0; i < 1000; i++) {
             largeBogieList.add(new Bogie("Sleeper", 72));
             largeBogieList.add(new Bogie("AC Chair", 56));
         }
 
+        // --- 1. Loop-Based Filtering ---
         long startLoop = System.nanoTime();
         List<Bogie> loopFiltered = new ArrayList<>();
         for (Bogie b : largeBogieList) {
@@ -202,6 +192,7 @@ public class TrainApp {
         long endLoop = System.nanoTime();
         long loopDuration = endLoop - startLoop;
 
+        // --- 2. Stream-Based Filtering ---
         long startStream = System.nanoTime();
         List<Bogie> streamFiltered = largeBogieList.stream()
                 .filter(b -> b.getCapacity() > 60)
@@ -209,16 +200,48 @@ public class TrainApp {
         long endStream = System.nanoTime();
         long streamDuration = endStream - startStream;
 
+        // Display the performance comparison results
         System.out.println("Performance Comparison (1000+ bogies):");
         System.out.println("Loop-Based Filtering Time:  " + loopDuration + " ns");
         System.out.println("Stream-Based Filtering Time: " + streamDuration + " ns");
+        System.out.println("Results consistency check: " + (loopFiltered.size() == streamFiltered.size()));
 
-        // --- UC14: Handle Invalid Bogie Capacity (Custom Exception) ---
-        System.out.println("Testing InvalidCapacityException (Capacity = -10):");
+        // --- UC15: Safe Cargo Assignment Using try-catch-finally ---
+        GoodsBogie testBogie = new GoodsBogie("Rectangular", "Grain");
+        
+        System.out.println("\nAttempting to assign unsafe cargo (Petroleum to Rectangular bogie)...");
         try {
-            Bogie invalidBogie = new Bogie("Invalid", -10);
-        } catch (InvalidCapacityException e) {
-            System.out.println("Caught Expected Exception: " + e.getMessage());
+            // Assigning unsafe cargo to trigger exception
+            assignCargo(testBogie, "Petroleum");
+        } catch (CargoSafetyException e) {
+            System.out.println("Caught Exception: " + e.getMessage());
+        } finally {
+            System.out.println("Cargo assignment validation completed.");
         }
+
+        System.out.println("Attempting to assign safe cargo (Grain to Rectangular bogie)...");
+        try {
+            assignCargo(testBogie, "Grain");
+            System.out.println("Successfully assigned " + testBogie.cargo + " to " + testBogie.type + " bogie.");
+        } catch (CargoSafetyException e) {
+            System.out.println("Caught Exception: " + e.getMessage());
+        } finally {
+            System.out.println("Cargo assignment validation completed.");
+        }
+    }
+
+    // Static helper method for UC15
+    public static void assignCargo(GoodsBogie bogie, String newCargo) {
+        if (bogie.type.equals("Rectangular") && newCargo.equals("Petroleum")) {
+            throw new CargoSafetyException("Safety Violation: Petroleum cannot be assigned to a Rectangular bogie!");
+        }
+        bogie.cargo = newCargo;
+    }
+}
+
+// Custom Runtime Exception for UC15
+class CargoSafetyException extends RuntimeException {
+    public CargoSafetyException(String message) {
+        super(message);
     }
 }
