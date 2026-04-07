@@ -228,6 +228,33 @@ public class TrainApp {
         } finally {
             System.out.println("Cargo assignment validation completed.");
         }
+
+        // --- UC16: Sort Passenger Bogies by Capacity (Bubble Sort) ---
+        // Create an array of passenger bogie capacities for manual sorting
+        int[] capacities = {72, 56, 24, 70, 60};
+        System.out.println("\n--- UC16: Manual Sorting (Bubble Sort) ---");
+        System.out.print("Original Capacities: ");
+        for (int c : capacities) System.out.print(c + " ");
+        System.out.println();
+
+        // Implement Bubble Sort algorithm
+        int n = capacities.length;
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                // If adjacent elements are out of order, swap them
+                if (capacities[j] > capacities[j + 1]) {
+                    // Swapping logic using a temporary variable
+                    int temp = capacities[j];
+                    capacities[j] = capacities[j + 1];
+                    capacities[j + 1] = temp;
+                }
+            }
+        }
+
+        // Display the sorted result
+        System.out.print("Sorted Capacities (Bubble Sort): ");
+        for (int c : capacities) System.out.print(c + " ");
+        System.out.println("\nBubble Sort completed successfully.");
     }
 
     // Static helper method for UC15
