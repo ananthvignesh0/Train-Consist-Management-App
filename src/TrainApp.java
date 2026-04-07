@@ -353,6 +353,51 @@ public class TrainApp {
         }
         System.out.println("Bogie ID " + bMissingKey + " found using Binary Search? " + bFound);
         System.out.println("Binary Search completed successfully.");
+
+        // --- UC20: Exception Handling During Search Operations ---
+        // Scenario 1: Searching an empty array (Expect Exception)
+        String[] emptyBogies = {};
+        System.out.println("\n--- UC20: Defensive Search Validation ---");
+        System.out.println("Searching an empty bogie list...");
+        try {
+            // This should trigger IllegalStateException because the list is empty
+            performBinarySearch(emptyBogies, "BG101");
+        } catch (IllegalStateException e) {
+            System.out.println("Caught Expected Exception: " + e.getMessage());
+        }
+
+        // Scenario 2: Searching a valid array (Expect Success)
+        String[] validBogies = {"BG101", "BG205", "BG309"};
+        System.out.println("Searching a valid bogie list for BG205...");
+        try {
+            boolean result = performBinarySearch(validBogies, "BG205");
+            System.out.println("Search Result: Bogie Found? " + result);
+        } catch (IllegalStateException e) {
+            System.out.println("Unexpected Error: " + e.getMessage());
+        }
+        System.out.println("Defensive Searching completed successfully.");
+    }
+
+    /**
+     * Helper method for UC20: Performs binary search with state validation.
+     * @throws IllegalStateException if the bogie array is empty.
+     */
+    public static boolean performBinarySearch(String[] ids, String searchKey) {
+        // Defensive Check: Validate if the consist is empty before searching
+        if (ids == null || ids.length == 0) {
+            throw new IllegalStateException("Search failed: No bogies available in the train consist!");
+        }
+
+        // Binary Search Logic
+        int low = 0, high = ids.length - 1;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            int res = searchKey.compareTo(ids[mid]);
+            if (res == 0) return true;
+            if (res > 0) low = mid + 1;
+            else high = mid - 1;
+        }
+        return false;
     }
 
     // Static helper method for UC15
