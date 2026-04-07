@@ -128,5 +128,29 @@ public class TrainApp {
 
         // Display the total seating capacity
         System.out.println("Total Seating Capacity of the Train: " + totalSeats);
+
+        // --- UC11: Validate Train ID & Cargo Codes (Regex) ---
+        // Regex patterns for Train ID and Cargo Code
+        String trainIdRegex = "TRN-\\d{4}";
+        String cargoCodeRegex = "PET-[A-Z]{2}";
+
+        java.util.regex.Pattern trainIdPattern = java.util.regex.Pattern.compile(trainIdRegex);
+        java.util.regex.Pattern cargoCodePattern = java.util.regex.Pattern.compile(cargoCodeRegex);
+
+        // Test Inputs
+        String[] testTrainIds = {"TRN-1234", "TRN-123", "TRAIN-1234", "TRN-12345"};
+        String[] testCargoCodes = {"PET-AB", "PET-abc", "PET12", "PET-A1"};
+
+        System.out.println("Train ID Validation (Regex TRN-\\d{4}):");
+        for (String id : testTrainIds) {
+            java.util.regex.Matcher matcher = trainIdPattern.matcher(id);
+            System.out.println("Train ID: " + id + " -> Valid: " + matcher.matches());
+        }
+
+        System.out.println("Cargo Code Validation (Regex PET-[A-Z]{2}):");
+        for (String code : testCargoCodes) {
+            java.util.regex.Matcher matcher = cargoCodePattern.matcher(code);
+            System.out.println("Cargo Code: " + code + " -> Valid: " + matcher.matches());
+        }
     }
 }
