@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
@@ -24,16 +25,34 @@ public class TrainApp {
         System.out.println("Final Bogie List: " + bogies);
 
         // --- UC3: HashSet Operations (Tracking Unique Bogie IDs) ---
-        // Create a HashSet<String> for bogie IDs
         Set<String> bogieIds = new HashSet<>();
-
-        // Add bogie IDs, including duplicate values intentionally
         bogieIds.add("BG101");
         bogieIds.add("BG102");
         bogieIds.add("BG101"); // Duplicate entry
+        System.out.println("Unique Bogie IDs (HashSet): " + bogieIds);
 
-        // Print the final set to observe automatic deduplication
-        System.out.println("Bogie IDs (HashSet): " + bogieIds);
-        System.out.println("Total Unique Bogie IDs: " + bogieIds.size());
+        // --- UC4: LinkedList Operations (Maintaining Ordered Train Consist) ---
+        // Create a LinkedList<String> for the consist to maintain physical sequence
+        LinkedList<String> consist = new LinkedList<>();
+
+        // Add bogies forming the initial train sequence
+        consist.add("Engine");
+        consist.add("Sleeper");
+        consist.add("AC");
+        consist.add("Cargo");
+        consist.add("Guard");
+        System.out.println("Initial Train Consist (LinkedList): " + consist);
+
+        // Insert a Pantry Car at position 2 (after Engine and Sleeper)
+        consist.add(2, "Pantry Car");
+        System.out.println("After inserting Pantry Car at pos 2: " + consist);
+
+        // Remove the first and last bogie (e.g., detaching Engine and Guard Coach)
+        consist.removeFirst();
+        consist.removeLast();
+        System.out.println("After removing first and last bogies: " + consist);
+
+        // Display final ordered train consist
+        System.out.println("Final Ordered Train Consist: " + consist);
     }
 }
