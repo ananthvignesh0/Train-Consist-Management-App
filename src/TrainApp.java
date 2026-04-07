@@ -269,6 +269,42 @@ public class TrainApp {
         // Display the sorted result using Arrays.toString()
         System.out.println("Sorted Bogie Names (Alphabetical): " + Arrays.toString(bogieNames));
         System.out.println("Arrays.sort completed successfully.");
+
+        // --- UC18: Linear Search for Bogie ID (Array-Based Searching) ---
+        // Create an array of bogie IDs for manual searching
+        String[] bIds = {"BG101", "BG205", "BG309", "BG412", "BG550"};
+        String searchKey = "BG309";
+        boolean found = false;
+
+        System.out.println("\n--- UC18: Linear Search ---");
+        System.out.println("Searching for Bogie ID: " + searchKey);
+
+        // Implement Linear Search algorithm
+        for (int i = 0; i < bIds.length; i++) {
+            // Sequential traversal: compare each element with the search key
+            if (bIds[i].equals(searchKey)) {
+                found = true;
+                System.out.println("Bogie ID " + searchKey + " found at index: " + i);
+                break; // Early termination once match is found
+            }
+        }
+
+        if (!found) {
+            System.out.println("Bogie ID " + searchKey + " not found in the consist.");
+        }
+
+        // Test case for a bogie ID that doesn't exist
+        String missingKey = "BG999";
+        boolean missingFound = false;
+        System.out.println("Searching for missing Bogie ID: " + missingKey);
+        for (String id : bIds) {
+            if (id.equals(missingKey)) {
+                missingFound = true;
+                break;
+            }
+        }
+        System.out.println("Bogie ID " + missingKey + " exists? " + missingFound);
+        System.out.println("Linear Search completed successfully.");
     }
 
     // Static helper method for UC15
