@@ -119,5 +119,14 @@ public class TrainApp {
         groupedBogies.forEach((type, list) -> {
             System.out.println("Type: " + type + " -> " + list);
         });
+
+        // --- UC10: Count Total Seats in Train (reduce) ---
+        // Use map() to extract capacities and reduce() to sum them
+        int totalSeats = bogieList.stream()
+                .map(Bogie::getCapacity)
+                .reduce(0, Integer::sum);
+
+        // Display the total seating capacity
+        System.out.println("Total Seating Capacity of the Train: " + totalSeats);
     }
 }
