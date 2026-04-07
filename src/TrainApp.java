@@ -7,8 +7,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
-// Custom Bogie class for UC7
+// Custom Bogie class
 class Bogie {
     private String name;
     private int capacity;
@@ -89,20 +90,22 @@ public class TrainApp {
         System.out.println("Bogie Capacity Details (HashMap): " + bogieCapacities);
 
         // --- UC7: Sorting Bogies by Capacity (Comparator) ---
-        // Create a List<Bogie> to store passenger bogie objects
         List<Bogie> bogieList = new ArrayList<>();
         bogieList.add(new Bogie("Sleeper", 72));
         bogieList.add(new Bogie("AC Chair", 56));
         bogieList.add(new Bogie("First Class", 24));
 
-        // Use Comparator.comparingInt() to define sorting based on capacity
-        // Sorting in ascending order of capacity
         bogieList.sort(Comparator.comparingInt(Bogie::getCapacity));
+        System.out.println("Sorted Bogies by Capacity: " + bogieList);
 
-        // Display the sorted bogies
-        System.out.println("Sorted Bogies by Capacity (Ascending):");
-        for (Bogie b : bogieList) {
-            System.out.println(b);
-        }
+        // --- UC8: Filter Passenger Bogies Using Streams ---
+        // Create a stream from the list and apply filter(b -> b.getCapacity() > 60)
+        List<Bogie> highCapacityBogies = bogieList.stream()
+                .filter(b -> b.getCapacity() > 60)
+                .collect(Collectors.toList());
+
+        // Display the filtered bogies
+        System.out.println("Filtered High-Capacity Bogies (Capacity > 60):");
+        highCapacityBogies.forEach(System.out::println);
     }
 }
