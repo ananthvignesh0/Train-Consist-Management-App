@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
@@ -32,10 +33,7 @@ public class TrainApp {
         System.out.println("Unique Bogie IDs (HashSet): " + bogieIds);
 
         // --- UC4: LinkedList Operations (Maintaining Ordered Train Consist) ---
-        // Create a LinkedList<String> for the consist to maintain physical sequence
         LinkedList<String> consist = new LinkedList<>();
-
-        // Add bogies forming the initial train sequence
         consist.add("Engine");
         consist.add("Sleeper");
         consist.add("AC");
@@ -43,16 +41,29 @@ public class TrainApp {
         consist.add("Guard");
         System.out.println("Initial Train Consist (LinkedList): " + consist);
 
-        // Insert a Pantry Car at position 2 (after Engine and Sleeper)
         consist.add(2, "Pantry Car");
         System.out.println("After inserting Pantry Car at pos 2: " + consist);
 
-        // Remove the first and last bogie (e.g., detaching Engine and Guard Coach)
         consist.removeFirst();
         consist.removeLast();
         System.out.println("After removing first and last bogies: " + consist);
-
-        // Display final ordered train consist
         System.out.println("Final Ordered Train Consist: " + consist);
+
+        // --- UC5: LinkedHashSet Operations (Preserving Insertion Order & Uniqueness) ---
+        // Create a LinkedHashSet<String> for the formation
+        Set<String> formation = new LinkedHashSet<>();
+
+        // Attach bogies forming the train sequence
+        formation.add("Engine");
+        formation.add("Sleeper");
+        formation.add("Cargo");
+        formation.add("Guard");
+
+        // Attempt to attach a duplicate bogie intentionally (e.g., Sleeper again)
+        boolean isAdded = formation.add("Sleeper");
+        System.out.println("Was duplicate Sleeper added again? " + isAdded);
+
+        // Display final formation order using LinkedHashSet
+        System.out.println("Final Train Formation (LinkedHashSet): " + formation);
     }
 }
