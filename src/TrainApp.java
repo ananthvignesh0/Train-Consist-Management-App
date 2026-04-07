@@ -28,6 +28,22 @@ class Bogie {
     }
 }
 
+// Custom GoodsBogie class for UC12
+class GoodsBogie {
+    String type;
+    String cargo;
+
+    public GoodsBogie(String type, String cargo) {
+        this.type = type;
+        this.cargo = cargo;
+    }
+
+    @Override
+    public String toString() {
+        return "GoodsBogie{type='" + type + "', cargo='" + cargo + "'}";
+    }
+}
+
 public class TrainApp {
     public static void main(String[] args) {
         // Step 1: Application prints welcome message
@@ -107,50 +123,54 @@ public class TrainApp {
         highCapacityBogies.forEach(System.out::println);
 
         // --- UC9: Group Bogies by Type (Collectors.groupingBy) ---
-        // Adding another bogie of the same type to demonstrate grouping
         bogieList.add(new Bogie("Sleeper", 72)); 
 
-        // Use Collectors.groupingBy() to group bogies into a Map by their name
         Map<String, List<Bogie>> groupedBogies = bogieList.stream()
                 .collect(Collectors.groupingBy(Bogie::getName));
 
-        // Display the grouped bogie structure
         System.out.println("Grouped Bogies (by Type):");
         groupedBogies.forEach((type, list) -> {
             System.out.println("Type: " + type + " -> " + list);
         });
 
         // --- UC10: Count Total Seats in Train (reduce) ---
-        // Use map() to extract capacities and reduce() to sum them
         int totalSeats = bogieList.stream()
                 .map(Bogie::getCapacity)
                 .reduce(0, Integer::sum);
-
-        // Display the total seating capacity
-        System.out.println("Total Seating Capacity of the Train: " + totalSeats);
+        System.out.println("Total Seating Capacity: " + totalSeats);
 
         // --- UC11: Validate Train ID & Cargo Codes (Regex) ---
-        // Regex patterns for Train ID and Cargo Code
         String trainIdRegex = "TRN-\\d{4}";
         String cargoCodeRegex = "PET-[A-Z]{2}";
-
         java.util.regex.Pattern trainIdPattern = java.util.regex.Pattern.compile(trainIdRegex);
         java.util.regex.Pattern cargoCodePattern = java.util.regex.Pattern.compile(cargoCodeRegex);
 
-        // Test Inputs
-        String[] testTrainIds = {"TRN-1234", "TRN-123", "TRAIN-1234", "TRN-12345"};
-        String[] testCargoCodes = {"PET-AB", "PET-abc", "PET12", "PET-A1"};
+        String testId = "TRN-1234", testCode = "PET-AB";
+        System.out.println("Train ID TRN-1234 Valid: " + trainIdPattern.matcher(testId).matches());
+        System.out.println("Cargo Code PET-AB Valid: " + cargoCodePattern.matcher(testCode).matches());
 
-        System.out.println("Train ID Validation (Regex TRN-\\d{4}):");
-        for (String id : testTrainIds) {
-            java.util.regex.Matcher matcher = trainIdPattern.matcher(id);
-            System.out.println("Train ID: " + id + " -> Valid: " + matcher.matches());
-        }
+        // --- UC12: Safety Compliance Check for Goods Bogies (allMatch) ---
+        // Create a list of goods bogies
+        List<GoodsBogie> goodsBogies = new ArrayList<>();
+        goodsBogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
+        goodsBogies.add(new GoodsBogie("Open", "Coal"));
+        goodsBogies.add(new GoodsBogie("Box", "Grain"));
 
-        System.out.println("Cargo Code Validation (Regex PET-[A-Z]{2}):");
-        for (String code : testCargoCodes) {
-            java.util.regex.Matcher matcher = cargoCodePattern.matcher(code);
-            System.out.println("Cargo Code: " + code + " -> Valid: " + matcher.matches());
-        }
+        // Use allMatch() to validate all bogies against safety rules
+        // Constraint: If Cylindrical bogie exists, its cargo must be petroleum
+        boolean isSafe = goodsBogies.stream()
+                .allMatch(b -> !b.type.equals("Cylindrical") || b.cargo.equals("Petroleum"));
+
+        // Display results
+        System.out.println("Goods Bogie Safety Compliance Check:");
+        goodsBogies.forEach(System.out::println);
+        System.out.println("Is the Train Safety Compliant? " + isSafe);
+
+        // Intentionally add an unsafe bogie to test
+        goodsBogies.add(new GoodsBogie("Cylindrical", "Coal"));
+        boolean isNowSafe = goodsBogies.stream()
+                .allMatch(b -> !b.type.equals("Cylindrical") || b.cargo.equals("Petroleum"));
+        System.out.println("After adding an unsafe bogie (Cylindrical with Coal):");
+        System.out.println("Is the Train Safety Compliant? " + isNowSafe);
     }
 }
