@@ -170,7 +170,40 @@ public class TrainApp {
         goodsBogies.add(new GoodsBogie("Cylindrical", "Coal"));
         boolean isNowSafe = goodsBogies.stream()
                 .allMatch(b -> !b.type.equals("Cylindrical") || b.cargo.equals("Petroleum"));
-        System.out.println("After adding an unsafe bogie (Cylindrical with Coal):");
+        // After adding an unsafe bogie (Cylindrical with Coal):
         System.out.println("Is the Train Safety Compliant? " + isNowSafe);
+
+        // --- UC13: Performance Comparison (Loops vs Streams) ---
+        // Create a larger collection of bogies for testing
+        List<Bogie> largeBogieList = new ArrayList<>(bogieList);
+        for (int i = 0; i < 1000; i++) {
+            largeBogieList.add(new Bogie("Sleeper", 72));
+            largeBogieList.add(new Bogie("AC Chair", 56));
+        }
+
+        // --- 1. Loop-Based Filtering ---
+        long startLoop = System.nanoTime();
+        List<Bogie> loopFiltered = new ArrayList<>();
+        for (Bogie b : largeBogieList) {
+            if (b.getCapacity() > 60) {
+                loopFiltered.add(b);
+            }
+        }
+        long endLoop = System.nanoTime();
+        long loopDuration = endLoop - startLoop;
+
+        // --- 2. Stream-Based Filtering ---
+        long startStream = System.nanoTime();
+        List<Bogie> streamFiltered = largeBogieList.stream()
+                .filter(b -> b.getCapacity() > 60)
+                .collect(Collectors.toList());
+        long endStream = System.nanoTime();
+        long streamDuration = endStream - startStream;
+
+        // Display the performance comparison results
+        System.out.println("Performance Comparison (1000+ bogies):");
+        System.out.println("Loop-Based Filtering Time:  " + loopDuration + " ns");
+        System.out.println("Stream-Based Filtering Time: " + streamDuration + " ns");
+        System.out.println("Results consistency check: " + (loopFiltered.size() == streamFiltered.size()));
     }
 }
